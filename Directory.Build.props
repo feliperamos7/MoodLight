@@ -6,7 +6,7 @@
     <Deterministic>true</Deterministic>
     <Company>MoodLight</Company>
     <Product>Semáforo Emocional</Product>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <NeutralLanguage>pt-BR</NeutralLanguage>
     <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
   </PropertyGroup>
