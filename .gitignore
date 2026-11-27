@@ -1,0 +1,8 @@
+.dotnet/
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+TestResults/
+publish/

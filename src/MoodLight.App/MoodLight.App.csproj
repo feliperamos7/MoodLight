@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MoodLight</AssemblyName>
+    <RootNamespace>MoodLight.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Title>Semáforo Emocional</Title>
+    <!-- Startup/footprint: no need for invariant culture data off, keep pt-BR formatting. -->
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MoodLight.Core\MoodLight.Core.csproj" />
+  </ItemGroup>
+
+</Project>

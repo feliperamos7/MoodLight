@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MoodLight.App/MoodLight.App.csproj" />
+    <Project Path="src/MoodLight.Core/MoodLight.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MoodLight.Tests/MoodLight.Tests.csproj" />
+  </Folder>
+</Solution>
