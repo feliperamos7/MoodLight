@@ -1,5 +1,7 @@
 # MoodLight — Semáforo Emocional
 
+*[English below](#english)*
+
 Overlay discreto para Windows 11 que ajuda a reconhecer e registrar o próprio estado emocional
 durante o expediente: **verde** (estou bem), **amarelo** (em alerta), **vermelho** (emoções intensas).
 Tudo roda localmente, sem rede, sem telemetria.
@@ -42,3 +44,39 @@ configuração vem na Fase 4).
 ## Documentação
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Decisões técnicas](docs/DECISIONS.md)
+
+---
+
+## English
+
+MoodLight (Emotional Traffic Light) is a small, unobtrusive overlay for Windows that helps you notice and track
+how you're feeling throughout the workday. Everything runs locally: no network, no telemetry.
+
+### How to use
+1. Download `MoodLight.exe` from the **Releases** page and run it. No installation, admin rights or .NET
+   required (Windows 10/11 x64).
+2. A small traffic light appears on your screen. Click a light, or use a hotkey, to set your current state:
+   - 🟢 **Green**: I'm okay
+   - 🟡 **Yellow**: I'm on alert
+   - 🔴 **Red**: I'm feeling intense emotions
+   - ⚪ **Neutral**: no state set
+3. Drag the overlay wherever you like. It remembers its position the next time you open it.
+4. Right-click the traffic light, or click the tray icon (next to the clock), for more options, including
+   **Exit**.
+
+### Hotkeys
+| Action | Shortcut |
+|---|---|
+| Green / Yellow / Red / Neutral | Ctrl+Alt+Shift+1 / 2 / 3 / 4 |
+| Show / hide overlay | Ctrl+Alt+Shift+H |
+| Lock position | Ctrl+Alt+Shift+L |
+| Click-through (clicks pass through the overlay) | Ctrl+Alt+Shift+T |
+
+Hotkeys can be changed in `%LOCALAPPDATA%\MoodLight\settings.json`.
+
+### Privacy
+Everything stays on your computer, in `%LOCALAPPDATA%\MoodLight`. Nothing is sent anywhere.
+
+### Notes
+Windows SmartScreen may show a warning the first time you run the app, because the executable is not
+code-signed. Click **More info → Run anyway**.
