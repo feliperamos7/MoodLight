@@ -7,7 +7,7 @@
     <Company>MoodLight</Company>
     <Product>MoodLight</Product>
     <Copyright>Copyright (c) 2026 Felipe Ramos</Copyright>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <NeutralLanguage>pt-BR</NeutralLanguage>
     <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
   </PropertyGroup>
