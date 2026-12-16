@@ -62,3 +62,16 @@ Requires the .NET 10 SDK, installed system-wide or in `.\.dotnet`.
 ```
 
 Documentation (in Portuguese): [Architecture](docs/ARCHITECTURE.md) · [Technical decisions](docs/DECISIONS.md)
+
+## Code signing policy
+**Current status:** the executables are **not signed yet**. The project intends to apply for the free open
+source code signing provided by [SignPath.io](https://about.signpath.io/), with a certificate by
+[SignPath Foundation](https://signpath.org/). This section will be updated if the application is approved.
+
+- **Author and reviewer:** [Felipe Ramos](https://github.com/feliperamos7)
+- **Approver of signed releases:** [Felipe Ramos](https://github.com/feliperamos7)
+- **Origin:** only executables built by GitHub Actions from the source code in this repository will be signed.
+- **Privacy:** this program will not transfer any information to other networked systems.
+
+## License
+Distributed under the [MIT License](LICENSE).

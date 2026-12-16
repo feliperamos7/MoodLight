@@ -60,3 +60,16 @@ Requer o SDK do .NET 10, instalado no sistema ou em `.\.dotnet`.
 ```
 
 Documentação: [Arquitetura](docs/ARCHITECTURE.md) · [Decisões técnicas](docs/DECISIONS.md)
+
+## Política de assinatura de código (Code signing policy)
+**Situação atual:** os executáveis ainda **não são assinados**. O projeto pretende solicitar a assinatura
+gratuita para código aberto oferecida pelo [SignPath.io](https://about.signpath.io/), com certificado da
+[SignPath Foundation](https://signpath.org/). Esta seção será atualizada se o pedido for aprovado.
+
+- **Autor e revisor:** [Felipe Ramos](https://github.com/feliperamos7)
+- **Aprovador das versões assinadas:** [Felipe Ramos](https://github.com/feliperamos7)
+- **Origem:** só serão assinados executáveis gerados pelo GitHub Actions a partir do código deste repositório.
+- **Privacidade:** este programa não transfere nenhuma informação para outros sistemas em rede.
+
+## Licença
+Distribuído sob a [licença MIT](LICENSE).

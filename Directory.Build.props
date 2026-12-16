@@ -5,7 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Deterministic>true</Deterministic>
     <Company>MoodLight</Company>
-    <Product>Semáforo Emocional</Product>
+    <Product>MoodLight</Product>
+    <Copyright>Copyright (c) 2026 Felipe Ramos</Copyright>
     <Version>0.1.1</Version>
     <NeutralLanguage>pt-BR</NeutralLanguage>
     <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
