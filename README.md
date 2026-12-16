@@ -2,83 +2,61 @@
 
 # MoodLight — Semáforo Emocional
 
-*[English below](#english)*
+**Português** | [English](README.en.md)
 
-Overlay discreto para Windows 11 que ajuda a reconhecer e registrar o próprio estado emocional
-durante o expediente: **verde** (estou bem), **amarelo** (em alerta), **vermelho** (emoções intensas).
-Tudo roda localmente, sem rede, sem telemetria.
+Um semáforo discreto que fica na tela do Windows e ajuda você a perceber como está se sentindo durante
+o expediente. Tudo roda no seu computador: sem rede e sem telemetria.
 
-> Status: **Fase 1 (MVP) concluída**. Os registros em SQLite (Fase 2), o histórico/dashboard (Fase 3)
-> e a janela de configurações/distribuição (Fase 4) ainda não foram implementados.
+### [⬇ Baixar o MoodLight.exe](https://github.com/feliperamos7/MoodLight/releases/latest/download/MoodLight.exe)
 
-## Instalar (usuário final)
-Baixe `MoodLight.exe` na página de **Releases** do repositório e execute. Não precisa instalar
-o .NET nem ter permissão de administrador (Windows 10/11 x64). Como o executável não é assinado, o SmartScreen
-pode mostrar "O Windows protegeu o computador": clique em *Mais informações → Executar assim mesmo*.
-Os dados ficam só na sua máquina, em `%LOCALAPPDATA%\MoodLight`.
+Windows 10/11 de 64 bits · ~126 MB · [todas as versões](https://github.com/feliperamos7/MoodLight/releases)
 
-## Gerar o executável
+## Como usar
+1. Baixe o `MoodLight.exe` e abra. Não precisa instalar nada nem ter permissão de administrador.
+2. Um pequeno semáforo aparece na tela. Clique em uma luz para indicar como você está:
+   - 🟢 **Verde**: estou bem
+   - 🟡 **Amarelo**: estou em alerta
+   - 🔴 **Vermelho**: estou com emoções intensas
+   - ⚪ **Neutro**: nenhum estado definido (pelo menu ou atalho)
+3. Arraste o semáforo para onde preferir. Ele lembra a posição na próxima vez que você abrir.
+4. Para ver mais opções, clique com o botão direito no semáforo ou clique no ícone da bandeja, perto do
+   relógio. Para fechar, escolha **Encerrar aplicativo** no menu da bandeja.
+
+> **O Windows mostrou um alerta?** O executável ainda não é assinado, então o SmartScreen pode exibir
+> "O Windows protegeu o computador". Se você baixou o arquivo desta página, clique em
+> **Mais informações → Executar assim mesmo**.
+
+## Atalhos
+| Ação | Atalho |
+|---|---|
+| Verde / Amarelo / Vermelho / Neutro | Ctrl+Alt+Shift+1 / 2 / 3 / 4 |
+| Exibir ou ocultar o semáforo | Ctrl+Alt+Shift+H |
+| Bloquear ou desbloquear a posição | Ctrl+Alt+Shift+L |
+| Click-through (os cliques atravessam o semáforo) | Ctrl+Alt+Shift+T |
+
+Para trocar os atalhos, edite `%LOCALAPPDATA%\MoodLight\settings.json`.
+
+## Privacidade
+Seus dados ficam só no seu computador, em `%LOCALAPPDATA%\MoodLight`. Nada é enviado para fora.
+
+## Status do projeto
+- [x] **Fase 1**: semáforo na tela, menu da bandeja e atalhos
+- [ ] **Fase 2**: registro dos estados ao longo do tempo
+- [ ] **Fase 3**: histórico e painel
+- [ ] **Fase 4**: janela de configurações e distribuição
+
+## Desenvolvimento
+Requer o SDK do .NET 10, instalado no sistema ou em `.\.dotnet`.
+
 ```powershell
-.\build.ps1 -Publish              # → publish\MoodLight.exe (~126 MB, self-contained)
-```
+# Compila em Release e roda os testes
+.\build.ps1
 
-## Executar (desenvolvimento)
-```powershell
-.\build.ps1                       # compila em Release e roda os testes
+# Executa o app compilado
 .\src\MoodLight.App\bin\Release\net10.0-windows\MoodLight.exe
+
+# Gera o executável único em publish\MoodLight.exe
+.\build.ps1 -Publish
 ```
-Requer o SDK do .NET 10 (local em `.\.dotnet` ou instalado no sistema). Veja [docs/DECISIONS.md](docs/DECISIONS.md).
 
-## Uso
-| Ação | Como |
-|---|---|
-| Mudar estado | clicar na luz · menu da bandeja · Ctrl+Alt+Shift+1 (verde) / 2 (amarelo) / 3 (vermelho) / 4 (neutro) |
-| Mover | arrastar o semáforo (quando não bloqueado) |
-| Exibir/ocultar | Ctrl+Alt+Shift+H · bandeja |
-| Bloquear posição | Ctrl+Alt+Shift+L · bandeja |
-| Click-through | Ctrl+Alt+Shift+T · bandeja |
-| Menu | botão direito no semáforo ou clique no ícone da bandeja |
-| Encerrar | bandeja → Encerrar aplicativo |
-
-Os atalhos podem ser alterados em `%LOCALAPPDATA%\MoodLight\settings.json` (a interface de
-configuração vem na Fase 4).
-
-## Documentação
-- [Arquitetura](docs/ARCHITECTURE.md)
-- [Decisões técnicas](docs/DECISIONS.md)
-
----
-
-## English
-
-MoodLight (Emotional Traffic Light) is a small, unobtrusive overlay for Windows that helps you notice and track
-how you're feeling throughout the workday. Everything runs locally: no network, no telemetry.
-
-### How to use
-1. Download `MoodLight.exe` from the **Releases** page and run it. No installation, admin rights or .NET
-   required (Windows 10/11 x64).
-2. A small traffic light appears on your screen. Click a light, or use a hotkey, to set your current state:
-   - 🟢 **Green**: I'm okay
-   - 🟡 **Yellow**: I'm on alert
-   - 🔴 **Red**: I'm feeling intense emotions
-   - ⚪ **Neutral**: no state set
-3. Drag the overlay wherever you like. It remembers its position the next time you open it.
-4. Right-click the traffic light, or click the tray icon (next to the clock), for more options, including
-   **Exit**.
-
-### Hotkeys
-| Action | Shortcut |
-|---|---|
-| Green / Yellow / Red / Neutral | Ctrl+Alt+Shift+1 / 2 / 3 / 4 |
-| Show / hide overlay | Ctrl+Alt+Shift+H |
-| Lock position | Ctrl+Alt+Shift+L |
-| Click-through (clicks pass through the overlay) | Ctrl+Alt+Shift+T |
-
-Hotkeys can be changed in `%LOCALAPPDATA%\MoodLight\settings.json`.
-
-### Privacy
-Everything stays on your computer, in `%LOCALAPPDATA%\MoodLight`. Nothing is sent anywhere.
-
-### Notes
-Windows SmartScreen may show a warning the first time you run the app, because the executable is not
-code-signed. Click **More info → Run anyway**.
+Documentação: [Arquitetura](docs/ARCHITECTURE.md) · [Decisões técnicas](docs/DECISIONS.md)
